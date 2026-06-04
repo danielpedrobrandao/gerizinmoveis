@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerizim Ambientes — Móveis Planejados</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --warm-white: #faf8f4;
+    --bark: #5c3d2e;
+    --bark-light: #8a6152;
+    --bark-dark: #3a2318;
+    --gold: #c9a96e;
+    --gold-light: #e4d0a8;
+    --sage: #7a8c6e;
+    --stone: #9e9488;
+    --text: #2c1f14;
+    --text-light: #6b5a4e;
+    --border: rgba(92,61,46,0.15);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;font-size:16px;}
+  body{font-family:'Jost',sans-serif;background:var(--warm-white);color:var(--text);overflow-x:hidden;}
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar{width:5px;}
+  ::-webkit-scrollbar-track{background:var(--cream);}
+  ::-webkit-scrollbar-thumb{background:var(--bark-light);border-radius:2px;}
+
+  /* ── NAV ── */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.2rem 3rem;display:flex;align-items:center;justify-content:space-between;transition:background .4s,box-shadow .4s;}
+  nav.scrolled{background:rgba(250,248,244,.96);backdrop-filter:blur(12px);box-shadow:0 2px 30px rgba(58,35,24,.08);}
+  .nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:600;color:var(--bark-dark);letter-spacing:.06em;text-decoration:none;line-height:1;}
+  .nav-logo span{display:block;font-size:.7rem;font-weight:300;letter-spacing:.25em;text-transform:uppercase;color:var(--stone);font-family:'Jost',sans-serif;}
+  .nav-links{display:flex;gap:2.2rem;list-style:none;}
+  .nav-links a{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--text-light);transition:color .3s;font-weight:400;}
+  .nav-links a:hover{color:var(--bark);}
+  .nav-cta{background:var(--bark);color:var(--cream)!important;padding:.45rem 1.4rem;border-radius:2px;transition:background .3s!important;}
+  .nav-cta:hover{background:var(--bark-dark)!important;}
+  .nav-admin-btn{background:none;border:1px solid var(--border);color:var(--stone);padding:.35rem .9rem;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;font-family:'Jost',sans-serif;transition:all .3s;border-radius:2px;}
+  .nav-admin-btn:hover{border-color:var(--bark-light);color:var(--bark);}
+  .nav-burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+  .nav-burger span{display:block;width:22px;height:1.5px;background:var(--bark);transition:all .3s;}
+
+  /* ── HERO ── */
+  #hero{height:100vh;position:relative;display:flex;align-items:flex-end;overflow:hidden;padding:0 3rem 5rem;}
+  .hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#3a2318 0%,#5c3d2e 40%,#8a6152 70%,#c9a96e 100%);z-index:0;}
+  .hero-texture{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");z-index:1;opacity:.6;}
+  .hero-lines{position:absolute;top:0;right:0;width:55%;height:100%;z-index:1;overflow:hidden;}
+  .hero-lines::before{content:'';position:absolute;top:-20%;right:-10%;width:80%;height:140%;border:1px solid rgba(201,169,110,.2);transform:rotate(-12deg);}
+  .hero-lines::after{content:'';position:absolute;top:10%;right:5%;width:60%;height:120%;border:1px solid rgba(201,169,110,.12);transform:rotate(-12deg);}
+  .hero-img{position:absolute;top:0;right:0;width:58%;height:100%;z-index:2;}
+  .hero-img img{width:100%;height:100%;object-fit:cover;mix-blend-mode:overlay;opacity:.45;}
+  .hero-gradient{position:absolute;inset:0;z-index:3;background:linear-gradient(90deg,rgba(58,35,24,.95) 30%,rgba(58,35,24,.4) 65%,transparent 100%);}
+  .hero-content{position:relative;z-index:4;max-width:620px;}
+  .hero-tag{font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;display:flex;align-items:center;gap:.8rem;}
+  .hero-tag::before{content:'';display:block;width:40px;height:1px;background:var(--gold);}
+  .hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3.2rem,6vw,5.5rem);font-weight:300;color:var(--cream);line-height:1.05;margin-bottom:1.6rem;}
+  .hero-title em{font-style:italic;color:var(--gold-light);}
+  .hero-sub{font-size:.9rem;color:rgba(245,240,232,.65);line-height:1.8;max-width:420px;margin-bottom:2.8rem;font-weight:300;}
+  .hero-actions{display:flex;gap:1.2rem;flex-wrap:wrap;}
+  .btn-primary{background:var(--gold);color:var(--bark-dark);padding:.8rem 2.2rem;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;font-weight:500;border:none;cursor:pointer;transition:all .3s;font-family:'Jost',sans-serif;border-radius:2px;}
+  .btn-primary:hover{background:var(--gold-light);transform:translateY(-2px);}
+  .btn-outline{background:transparent;color:var(--cream);padding:.8rem 2.2rem;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;font-weight:400;border:1px solid rgba(245,240,232,.35);cursor:pointer;transition:all .3s;font-family:'Jost',sans-serif;border-radius:2px;}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+  .hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:.6rem;color:rgba(245,240,232,.4);font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;}
+  .scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,rgba(201,169,110,.5),transparent);animation:scrollAnim 2s ease-in-out infinite;}
+  @keyframes scrollAnim{0%,100%{transform:scaleY(1);opacity:.5}50%{transform:scaleY(.7);opacity:1}}
+
+  /* ── SECTION BASE ── */
+  section{padding:6rem 3rem;}
+  .section-tag{font-size:.68rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem;display:flex;align-items:center;gap:.8rem;}
+  .section-tag::before{content:'';display:block;width:30px;height:1px;background:var(--gold);}
+  .section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3.4rem);font-weight:400;color:var(--bark-dark);line-height:1.15;margin-bottom:1rem;}
+  .section-sub{font-size:.9rem;color:var(--text-light);line-height:1.8;max-width:520px;font-weight:300;}
+
+  /* ── SOBRE ── */
+  #sobre{background:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;padding:6rem 3rem;}
+  .sobre-visual{position:relative;}
+  .sobre-main-img{width:100%;height:500px;object-fit:cover;border-radius:2px;display:block;}
+  .sobre-accent{position:absolute;bottom:-2rem;right:-2rem;width:200px;height:200px;background:var(--bark);border-radius:2px;z-index:-1;}
+  .sobre-badge{position:absolute;top:2rem;left:-2.5rem;background:var(--gold);color:var(--bark-dark);padding:1.2rem 1.4rem;font-family:'Cormorant Garamond',serif;border-radius:2px;}
+  .sobre-badge .num{font-size:2.2rem;font-weight:600;display:block;line-height:1;}
+  .sobre-badge .lbl{font-size:.75rem;letter-spacing:.1em;font-family:'Jost',sans-serif;text-transform:uppercase;}
+  .sobre-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem;}
+  .stat{border-left:2px solid var(--gold);padding-left:1rem;}
+  .stat .num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;color:var(--bark);display:block;}
+  .stat .lbl{font-size:.75rem;color:var(--text-light);letter-spacing:.1em;text-transform:uppercase;}
+
+  /* ── SERVIÇOS ── */
+  #servicos{background:var(--bark-dark);padding:6rem 3rem;}
+  #servicos .section-title{color:var(--cream);}
+  #servicos .section-tag{color:var(--gold);}
+  #servicos .section-sub{color:rgba(245,240,232,.6);}
+  .servicos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5px;margin-top:3.5rem;background:rgba(255,255,255,.05);}
+  .servico-card{background:var(--bark-dark);padding:2.5rem 2rem;transition:background .3s;}
+  .servico-card:hover{background:rgba(201,169,110,.08);}
+  .servico-icon{width:48px;height:48px;margin-bottom:1.5rem;opacity:.85;}
+  .servico-icon svg{width:100%;height:100%;}
+  .servico-title{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;color:var(--gold-light);margin-bottom:.7rem;}
+  .servico-desc{font-size:.82rem;color:rgba(245,240,232,.55);line-height:1.8;font-weight:300;}
+
+  /* ── CATÁLOGO / SHOWROOM ── */
+  #catalogo{padding:6rem 3rem;background:var(--warm-white);}
+  .catalogo-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1.5rem;}
+  .filter-tabs{display:flex;gap:.5rem;flex-wrap:wrap;}
+  .filter-tab{background:none;border:1px solid var(--border);color:var(--stone);padding:.4rem 1.2rem;font-size:.73rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;font-family:'Jost',sans-serif;transition:all .3s;border-radius:2px;}
+  .filter-tab.active,.filter-tab:hover{background:var(--bark);color:var(--cream);border-color:var(--bark);}
+  .catalogo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem;}
+  .projeto-card{position:relative;overflow:hidden;border-radius:3px;cursor:pointer;background:#e8e0d5;}
+  .projeto-card img{width:100%;height:320px;object-fit:cover;display:block;transition:transform .6s ease;}
+  .projeto-card:hover img{transform:scale(1.06);}
+  .projeto-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(58,35,24,.9) 0%,transparent 55%);opacity:0;transition:opacity .4s;display:flex;align-items:flex-end;padding:1.8rem;}
+  .projeto-card:hover .projeto-overlay{opacity:1;}
+  .projeto-info{transform:translateY(8px);transition:transform .4s;}
+  .projeto-card:hover .projeto-info{transform:translateY(0);}
+  .projeto-cat{font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.3rem;}
+  .projeto-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--cream);font-weight:400;}
+  .projeto-badge{position:absolute;top:1rem;right:1rem;background:var(--gold);color:var(--bark-dark);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;padding:.3rem .7rem;border-radius:2px;font-weight:500;}
+  .load-more{display:flex;justify-content:center;margin-top:3rem;}
+
+  /* ── LIGHTBOX ── */
+  #lightbox{display:none;position:fixed;inset:0;z-index:200;background:rgba(30,18,10,.92);align-items:center;justify-content:center;padding:2rem;}
+  #lightbox.open{display:flex;}
+  .lightbox-inner{position:relative;max-width:900px;width:100%;animation:lbIn .3s ease;}
+  @keyframes lbIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+  .lightbox-inner img{width:100%;max-height:80vh;object-fit:contain;border-radius:3px;}
+  .lightbox-info{padding:1.2rem 0 .5rem;color:var(--cream);}
+  .lightbox-info h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:400;}
+  .lightbox-info p{font-size:.8rem;color:rgba(245,240,232,.6);margin-top:.3rem;}
+  .lb-close{position:absolute;top:-1.2rem;right:0;background:none;border:none;color:var(--cream);font-size:1.6rem;cursor:pointer;opacity:.7;transition:opacity .2s;}
+  .lb-close:hover{opacity:1;}
+  .lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(201,169,110,.15);border:1px solid rgba(201,169,110,.3);color:var(--gold);width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .3s;border-radius:2px;font-size:1.3rem;}
+  .lb-nav:hover{background:rgba(201,169,110,.3);}
+  .lb-prev{left:-3.5rem;}
+  .lb-next{right:-3.5rem;}
+
+  /* ── PROCESSO ── */
+  #processo{background:var(--cream);padding:6rem 3rem;}
+  .processo-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:3rem;margin-top:4rem;position:relative;}
+  .processo-steps::before{content:'';position:absolute;top:2.5rem;left:10%;right:10%;height:1px;background:linear-gradient(to right,transparent,var(--gold-light),transparent);z-index:0;}
+  .step{text-align:center;position:relative;z-index:1;}
+  .step-num{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:300;color:var(--gold-light);line-height:1;display:block;margin-bottom:.8rem;}
+  .step-title{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--bark);margin-bottom:.5rem;}
+  .step-desc{font-size:.78rem;color:var(--text-light);line-height:1.7;font-weight:300;}
+
+  /* ── DEPOIMENTOS ── */
+  #depoimentos{background:var(--bark);padding:6rem 3rem;}
+  #depoimentos .section-title{color:var(--cream);}
+  #depoimentos .section-tag{color:var(--gold);}
+  .depo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:3.5rem;}
+  .depo-card{background:rgba(255,255,255,.06);border:1px solid rgba(201,169,110,.15);padding:2rem;border-radius:3px;transition:background .3s;}
+  .depo-card:hover{background:rgba(255,255,255,.1);}
+  .depo-stars{color:var(--gold);font-size:.85rem;margin-bottom:1rem;letter-spacing:.1em;}
+  .depo-text{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;color:rgba(245,240,232,.85);line-height:1.7;margin-bottom:1.2rem;}
+  .depo-author{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(245,240,232,.45);}
+
+  /* ── CONTATO ── */
+  #contato{padding:6rem 3rem;background:var(--warm-white);display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:start;}
+  .contato-info h3{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400;color:var(--bark-dark);margin-bottom:1.5rem;}
+  .contato-item{display:flex;gap:1rem;margin-bottom:1.5rem;align-items:flex-start;}
+  .contato-icon{width:36px;height:36px;background:var(--cream);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;border-radius:2px;flex-shrink:0;font-size:.9rem;}
+  .contato-label{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);display:block;margin-bottom:.2rem;}
+  .contato-val{font-size:.9rem;color:var(--text);font-weight:400;}
+  .contato-val a{color:inherit;text-decoration:none;}
+  .contato-val a:hover{color:var(--bark);}
+  .contato-social{margin-top:2rem;display:flex;gap:.8rem;}
+  .social-btn{width:38px;height:38px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;border-radius:2px;transition:all .3s;cursor:pointer;text-decoration:none;color:var(--stone);font-size:.9rem;}
+  .social-btn:hover{border-color:var(--bark);color:var(--bark);background:var(--cream);}
+  .contato-form{display:flex;flex-direction:column;gap:1rem;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  .form-group{display:flex;flex-direction:column;gap:.4rem;}
+  .form-group label{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);}
+  .form-group input,.form-group select,.form-group textarea{background:var(--cream);border:1px solid var(--border);padding:.75rem 1rem;font-family:'Jost',sans-serif;font-size:.85rem;color:var(--text);border-radius:2px;transition:border-color .3s;outline:none;}
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--bark-light);}
+  .form-group textarea{resize:vertical;min-height:120px;}
+  .form-success{display:none;background:rgba(122,140,110,.15);border:1px solid var(--sage);color:var(--sage);padding:1rem;border-radius:2px;font-size:.85rem;text-align:center;}
+
+  /* ── FOOTER ── */
+  footer{background:var(--bark-dark);padding:3rem;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem;align-items:start;}
+  .footer-brand .nav-logo{color:var(--cream);}
+  .footer-brand p{font-size:.8rem;color:rgba(245,240,232,.4);line-height:1.8;margin-top:.8rem;font-weight:300;}
+  .footer-col h4{font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;}
+  .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.5rem;}
+  .footer-col ul li a{font-size:.82rem;color:rgba(245,240,232,.45);text-decoration:none;transition:color .3s;}
+  .footer-col ul li a:hover{color:var(--gold-light);}
+  .footer-bottom{background:rgba(0,0,0,.3);padding:1.2rem 3rem;display:flex;justify-content:space-between;align-items:center;}
+  .footer-bottom p{font-size:.72rem;color:rgba(245,240,232,.3);letter-spacing:.05em;}
+  .footer-bottom a{color:var(--gold);text-decoration:none;font-size:.72rem;}
+
+  /* ── ADMIN MODAL ── */
+  #admin-modal{display:none;position:fixed;inset:0;z-index:300;background:rgba(30,18,10,.92);align-items:center;justify-content:center;}
+  #admin-modal.open{display:flex;}
+  .admin-box{background:var(--warm-white);width:min(500px,90vw);border-radius:4px;overflow:hidden;animation:lbIn .3s ease;}
+  .admin-header{background:var(--bark-dark);padding:1.5rem 2rem;display:flex;justify-content:space-between;align-items:center;}
+  .admin-header h2{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;color:var(--cream);}
+  .admin-header button{background:none;border:none;color:rgba(245,240,232,.5);font-size:1.4rem;cursor:pointer;transition:color .2s;}
+  .admin-header button:hover{color:var(--cream);}
+  .admin-body{padding:2rem;}
+  .admin-tabs{display:flex;gap:0;margin-bottom:2rem;border:1px solid var(--border);border-radius:2px;overflow:hidden;}
+  .admin-tab{flex:1;background:none;border:none;padding:.7rem;font-size:.73rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;font-family:'Jost',sans-serif;color:var(--stone);transition:all .2s;}
+  .admin-tab.active{background:var(--bark);color:var(--cream);}
+  .admin-section{display:none;}
+  .admin-section.active{display:block;}
+
+  /* Login */
+  .login-form{display:flex;flex-direction:column;gap:1rem;}
+  .login-form input{background:var(--cream);border:1px solid var(--border);padding:.75rem 1rem;font-family:'Jost',sans-serif;font-size:.85rem;color:var(--text);border-radius:2px;outline:none;transition:border-color .3s;}
+  .login-form input:focus{border-color:var(--bark-light);}
+  .login-error{color:#c0392b;font-size:.78rem;display:none;text-align:center;}
+  .btn-admin{background:var(--bark);color:var(--cream);border:none;padding:.8rem;font-family:'Jost',sans-serif;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:background .3s;}
+  .btn-admin:hover{background:var(--bark-dark);}
+
+  /* Admin painel */
+  .admin-panel{display:none;}
+  .admin-panel.visible{display:block;}
+  .panel-section{margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid var(--border);}
+  .panel-section:last-child{border-bottom:none;}
+  .panel-section h3{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--bark);margin-bottom:1rem;}
+  .admin-input,.admin-select,.admin-textarea{width:100%;background:var(--cream);border:1px solid var(--border);padding:.6rem .9rem;font-family:'Jost',sans-serif;font-size:.82rem;color:var(--text);border-radius:2px;outline:none;margin-bottom:.6rem;transition:border-color .3s;}
+  .admin-input:focus,.admin-select:focus,.admin-textarea:focus{border-color:var(--bark-light);}
+  .admin-textarea{resize:vertical;min-height:80px;}
+  .admin-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;}
+  .btn-sm{background:var(--bark);color:var(--cream);border:none;padding:.5rem 1rem;font-family:'Jost',sans-serif;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:background .2s;}
+  .btn-sm:hover{background:var(--bark-dark);}
+  .btn-sm.danger{background:#c0392b;}
+  .btn-sm.danger:hover{background:#96281b;}
+  .project-list{max-height:180px;overflow-y:auto;display:flex;flex-direction:column;gap:.5rem;margin-bottom:.8rem;}
+  .project-item{background:var(--cream);padding:.6rem .9rem;display:flex;justify-content:space-between;align-items:center;border-radius:2px;font-size:.8rem;}
+  .project-item span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:.5rem;}
+  .upload-area{border:2px dashed var(--border);border-radius:3px;padding:1.5rem;text-align:center;cursor:pointer;transition:border-color .3s;margin-bottom:.6rem;}
+  .upload-area:hover{border-color:var(--bark-light);}
+  .upload-area p{font-size:.8rem;color:var(--stone);}
+  .upload-area input{display:none;}
+  .preview-grid{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem;}
+  .preview-thumb{width:60px;height:60px;object-fit:cover;border-radius:2px;border:1px solid var(--border);}
+  .admin-msg{font-size:.75rem;color:var(--sage);text-align:center;padding:.5rem;display:none;}
+
+  /* Mobile */
+  @media(max-width:900px){
+    nav{padding:1rem 1.5rem;}
+    .nav-links{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bark-dark);flex-direction:column;align-items:center;justify-content:center;gap:2rem;z-index:99;}
+    .nav-links.open{display:flex;}
+    .nav-links a{font-size:1rem;color:var(--cream);}
+    .nav-burger{display:flex;z-index:100;}
+    #hero{padding:0 1.5rem 3.5rem;}
+    .hero-img{width:100%;opacity:.25;}
+    #sobre{grid-template-columns:1fr;gap:3rem;padding:4rem 1.5rem;}
+    .sobre-badge{display:none;}
+    #contato{grid-template-columns:1fr;gap:3rem;padding:4rem 1.5rem;}
+    section{padding:4rem 1.5rem;}
+    footer{grid-template-columns:1fr;gap:2rem;padding:3rem 1.5rem;}
+    .footer-bottom{flex-direction:column;gap:.5rem;padding:1rem 1.5rem;text-align:center;}
+    .lb-prev{left:-1rem;}
+    .lb-next{right:-1rem;}
+    .form-row{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Gerizim<span>Ambientes</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#catalogo">Catálogo</a></li>
+    <li><a href="#processo">Processo</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#contato" class="nav-cta">Contato</a></li>
+  </ul>
+  <button class="nav-admin-btn" onclick="openAdminModal()">Admin</button>
+  <div class="nav-burger" id="nav-burger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-texture"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-img">
+    <img src="https://i.postimg.cc/hPgVz300/FB-IMG-1780535745235-jpg.jpg" alt="Gerizim Ambientes">
+  </div>
+  <div class="hero-gradient"></div>
+  <div class="hero-content">
+    <p class="hero-tag">Santa Catarina · Joinville</p>
+    <h1 class="hero-title">Ambientes que<br><em>contam sua história</em></h1>
+    <p class="hero-sub">Móveis planejados com design exclusivo, onde cada detalhe transforma espaços em experiências únicas de viver.</p>
+    <div class="hero-actions">
+      <a href="#catalogo" class="btn-primary">Ver Catálogo</a>
+      <a href="#contato" class="btn-outline">Solicitar Orçamento</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div>Explorar</div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="sobre-visual">
+    <img src="https://i.postimg.cc/5N18Ykmq/FB-IMG-1780535734772-jpg.jpg" alt="Projeto Gerizim" class="sobre-main-img">
+    <div class="sobre-accent"></div>
+    <div class="sobre-badge">
+      <span class="num">10+</span>
+      <span class="lbl">Anos de experiência</span>
+    </div>
+  </div>
+  <div class="sobre-text">
+    <p class="section-tag">Nossa história</p>
+    <h2 class="section-title">Design de interiores<br>com alma catarinense</h2>
+    <p class="section-sub">A Gerizim Ambientes nasceu da paixão por criar espaços que refletem a personalidade de cada cliente. Com atendimento personalizado em Joinville – SC, unimos funcionalidade, estética e qualidade em cada projeto.</p>
+    <p class="section-sub" style="margin-top:1rem;">Cada móvel planejado é desenvolvido sob medida, pensado para o seu espaço e para a sua forma de viver. Do esboço à entrega, acompanhamos cada etapa com dedicação e excelência.</p>
+    <div class="sobre-stats">
+      <div class="stat"><span class="num">300+</span><span class="lbl">Projetos entregues</span></div>
+      <div class="stat"><span class="num">100%</span><span class="lbl">Clientes satisfeitos</span></div>
+      <div class="stat"><span class="num">SC</span><span class="lbl">Santa Catarina</span></div>
+      <div class="stat"><span class="num">5★</span><span class="lbl">Avaliação Google</span></div>
+    </div>
+    <a href="#contato" class="btn-primary" style="display:inline-block;margin-top:2rem;">Fale com a gente</a>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div style="max-width:540px">
+    <p class="section-tag">O que fazemos</p>
+    <h2 class="section-title">Soluções completas<br>para seu ambiente</h2>
+    <p class="section-sub">Do projeto ao acabamento, cuidamos de cada detalhe para entregar ambientes que superam expectativas.</p>
+  </div>
+  <div class="servicos-grid">
+    <div class="servico-card">
+      <div class="servico-icon"><svg viewBox="0 0 48 48" fill="none" stroke="#c9a96e" stroke-width="1.5"><rect x="6" y="8" width="36" height="28" rx="2"/><line x1="6" y1="20" x2="42" y2="20"/><line x1="18" y1="36" x2="18" y2="44"/><line x1="30" y1="36" x2="30" y2="44"/><line x1="12" y1="44" x2="36" y2="44"/></svg></div>
+      <h3 class="servico-title">Cozinhas Planejadas</h3>
+      <p class="servico-desc">Cozinhas funcionais e elegantes, com aproveitamento máximo do espaço e acabamentos de alta qualidade.</p>
+    </div>
+    <div class="servico-card">
+      <div class="servico-icon"><svg viewBox="0 0 48 48" fill="none" stroke="#c9a96e" stroke-width="1.5"><rect x="4" y="24" width="40" height="12" rx="2"/><rect x="8" y="12" width="32" height="12"/><line x1="8" y1="36" x2="8" y2="44"/><line x1="40" y1="36" x2="40" y2="44"/></svg></div>
+      <h3 class="servico-title">Dormitórios</h3>
+      <p class="servico-desc">Quartos planejados que combinam conforto, organização e estilo para o seu descanso ideal.</p>
+    </div>
+    <div class="servico-card">
+      <div class="servico-icon"><svg viewBox="0 0 48 48" fill="none" stroke="#c9a96e" stroke-width="1.5"><rect x="6" y="6" width="36" height="36" rx="2"/><line x1="6" y1="18" x2="42" y2="18"/><line x1="20" y1="18" x2="20" y2="42"/><circle cx="13" cy="12" r="2" fill="#c9a96e"/><circle cx="24" cy="12" r="2" fill="#c9a96e"/></svg></div>
+      <h3 class="servico-title">Home Office</h3>
+      <p class="servico-desc">Escritórios planejados que unem produtividade e design, criando o espaço de trabalho dos seus sonhos.</p>
+    </div>
+    <div class="servico-card">
+      <div class="servico-icon"><svg viewBox="0 0 48 48" fill="none" stroke="#c9a96e" stroke-width="1.5"><path d="M6 36 L6 20 L24 8 L42 20 L42 36"/><rect x="16" y="28" width="16" height="8"/><line x1="24" y1="28" x2="24" y2="36"/></svg></div>
+      <h3 class="servico-title">Salas de Estar</h3>
+      <p class="servico-desc">Ambientes integrados e sofisticados que refletem sua personalidade e recebem seus convidados com charme.</p>
+    </div>
+    <div class="servico-card">
+      <div class="servico-icon"><svg viewBox="0 0 48 48" fill="none" stroke="#c9a96e" stroke-width="1.5"><rect x="8" y="4" width="32" height="40" rx="2"/><line x1="14" y1="14" x2="22" y2="14"/><line x1="14" y1="20" x2="34" y2="20"/><line x1="14" y1="26" x2="34" y2="26"/><line x1="14" y1="32" x2="28" y2="32"/></svg></div>
+      <h3 class="servico-title">Closets</h3>
+      <p class="servico-desc">Closets personalizados que transformam a organização em arte, com espaço para tudo com elegância.</p>
+    </div>
+    <div class="servico-card">
+      <div class="servico-icon"><svg viewBox="0 0 48 48" fill="none" stroke="#c9a96e" stroke-width="1.5"><circle cx="24" cy="20" r="10"/><path d="M8 42 C8 32 40 32 40 42"/><line x1="24" y1="4" x2="24" y2="8"/><line x1="36" y1="8" x2="33" y2="11"/><line x1="40" y1="20" x2="36" y2="20"/></svg></div>
+      <h3 class="servico-title">Design de Interiores</h3>
+      <p class="servico-desc">Consultoria completa de design para harmonizar cores, texturas e mobiliário em um ambiente único.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CATÁLOGO -->
+<section id="catalogo">
+  <div class="catalogo-header">
+    <div>
+      <p class="section-tag">Showroom virtual</p>
+      <h2 class="section-title">Nosso Catálogo</h2>
+    </div>
+    <div class="filter-tabs" id="filter-tabs">
+      <button class="filter-tab active" data-filter="todos">Todos</button>
+      <button class="filter-tab" data-filter="cozinha">Cozinhas</button>
+      <button class="filter-tab" data-filter="dormitorio">Dormitórios</button>
+      <button class="filter-tab" data-filter="sala">Salas</button>
+      <button class="filter-tab" data-filter="homeoffice">Home Office</button>
+    </div>
+  </div>
+  <div class="catalogo-grid" id="catalogo-grid">
+    <!-- preenchido via JS -->
+  </div>
+  <div class="load-more">
+    <button class="btn-primary" id="load-more-btn" onclick="loadMore()" style="display:none;">Ver mais projetos</button>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <button class="lb-close" onclick="closeLightbox()">✕</button>
+  <button class="lb-nav lb-prev" onclick="lbNav(-1)">‹</button>
+  <button class="lb-nav lb-next" onclick="lbNav(1)">›</button>
+  <div class="lightbox-inner">
+    <img id="lb-img" src="" alt="">
+    <div class="lightbox-info">
+      <h3 id="lb-title"></h3>
+      <p id="lb-desc"></p>
+    </div>
+  </div>
+</div>
+
+<!-- PROCESSO -->
+<section id="processo">
+  <div style="text-align:center;max-width:520px;margin:0 auto 1rem;">
+    <p class="section-tag" style="justify-content:center;">Como trabalhamos</p>
+    <h2 class="section-title" style="text-align:center;">Do sonho à realidade</h2>
+    <p class="section-sub" style="margin:0 auto;text-align:center;">Um processo transparente e colaborativo para garantir que cada projeto supere suas expectativas.</p>
+  </div>
+  <div class="processo-steps">
+    <div class="step">
+      <span class="step-num">01</span>
+      <h3 class="step-title">Consulta Inicial</h3>
+      <p class="step-desc">Reunião gratuita para entender suas necessidades, estilo de vida e orçamento disponível.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">02</span>
+      <h3 class="step-title">Projeto 3D</h3>
+      <p class="step-desc">Desenvolvemos uma visualização realista do seu ambiente antes de qualquer produção.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">03</span>
+      <h3 class="step-title">Aprovação</h3>
+      <p class="step-desc">Refinamos o projeto junto com você até atingir a perfeição desejada.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">04</span>
+      <h3 class="step-title">Produção</h3>
+      <p class="step-desc">Fabricação com materiais premium e controle rigoroso de qualidade em cada detalhe.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">05</span>
+      <h3 class="step-title">Entrega & Instalação</h3>
+      <p class="step-desc">Montagem profissional e acompanhamento até sua total satisfação com o resultado.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos">
+  <p class="section-tag">Clientes felizes</p>
+  <h2 class="section-title">O que dizem sobre nós</h2>
+  <div class="depo-grid" id="depo-grid">
+    <div class="depo-card">
+      <div class="depo-stars">★★★★★</div>
+      <p class="depo-text">"A Gerizim transformou completamente nossa cozinha. Qualidade impecável, prazo cumprido e atenção aos detalhes que nos encantou."</p>
+      <span class="depo-author">— Ana Paula M. · Joinville</span>
+    </div>
+    <div class="depo-card">
+      <div class="depo-stars">★★★★★</div>
+      <p class="depo-text">"Profissionalismo desde o primeiro contato. O projeto 3D nos ajudou muito a visualizar o resultado. Recomendo sem hesitar!"</p>
+      <span class="depo-author">— Carlos Eduardo S. · Joinville</span>
+    </div>
+    <div class="depo-card">
+      <div class="depo-stars">★★★★★</div>
+      <p class="depo-text">"Nosso closet ficou exatamente como sonhamos. Equipe atenciosa e resultado muito acima das expectativas. Já contratamos novamente!"</p>
+      <span class="depo-author">— Fernanda T. · SC</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="contato-info">
+    <p class="section-tag">Fale conosco</p>
+    <h2 class="section-title">Vamos criar seu<br>ambiente ideal</h2>
+    <p class="section-sub">Estamos prontos para transformar seu espaço. Entre em contato e agende sua visita ao nosso showroom.</p>
+    <div style="margin-top:2rem;">
+      <div class="contato-item">
+        <div class="contato-icon">📍</div>
+        <div>
+          <span class="contato-label">Endereço</span>
+          <span class="contato-val">Estrada João de Souza Mello e Alvim<br>Vila Cubatão, Joinville – SC, 89226-831</span>
+        </div>
+      </div>
+      <div class="contato-item">
+        <div class="contato-icon">📞</div>
+        <div>
+          <span class="contato-label">Telefone / WhatsApp</span>
+          <span class="contato-val"><a href="tel:+5547989088449">(47) 98908-8449</a></span>
+        </div>
+      </div>
+      <div class="contato-item">
+        <div class="contato-icon">🌐</div>
+        <div>
+          <span class="contato-label">Redes sociais</span>
+          <span class="contato-val"><a href="https://www.facebook.com/gerizim.ambientes" target="_blank">facebook.com/gerizim.ambientes</a></span>
+        </div>
+      </div>
+    </div>
+    <div class="contato-social">
+      <a class="social-btn" href="https://www.facebook.com/gerizim.ambientes" target="_blank" title="Facebook">f</a>
+      <a class="social-btn" href="https://wa.me/5547989088449" target="_blank" title="WhatsApp">✉</a>
+    </div>
+  </div>
+  <div>
+    <div class="contato-form" id="contato-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nome</label>
+          <input type="text" id="f-nome" placeholder="Seu nome">
+        </div>
+        <div class="form-group">
+          <label>Telefone</label>
+          <input type="tel" id="f-tel" placeholder="(47) 9 ....">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>E-mail</label>
+        <input type="email" id="f-email" placeholder="seu@email.com">
+      </div>
+      <div class="form-group">
+        <label>Ambiente de interesse</label>
+        <select id="f-amb">
+          <option value="">Selecione...</option>
+          <option>Cozinha</option>
+          <option>Dormitório</option>
+          <option>Home Office</option>
+          <option>Sala de Estar</option>
+          <option>Closet</option>
+          <option>Banheiro</option>
+          <option>Projeto Completo</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Mensagem</label>
+        <textarea id="f-msg" placeholder="Conte um pouco sobre seu projeto..."></textarea>
+      </div>
+      <button class="btn-primary" onclick="sendContact()" style="align-self:flex-start;border:none;cursor:pointer;">Enviar mensagem</button>
+      <div class="form-success" id="form-success">✓ Mensagem enviada! Entraremos em contato em breve.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <a href="#" class="nav-logo">Gerizim<span>Ambientes</span></a>
+    <p>Designer de interiores e móveis planejados em Joinville, Santa Catarina. Transformando espaços com qualidade e exclusividade.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Navegação</h4>
+    <ul>
+      <li><a href="#sobre">Sobre nós</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#catalogo">Catálogo</a></li>
+      <li><a href="#processo">Processo</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Serviços</h4>
+    <ul>
+      <li><a href="#catalogo">Cozinhas Planejadas</a></li>
+      <li><a href="#catalogo">Dormitórios</a></li>
+      <li><a href="#catalogo">Home Office</a></li>
+      <li><a href="#catalogo">Closets</a></li>
+      <li><a href="#catalogo">Design de Interiores</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2024 Gerizim Ambientes · Todos os direitos reservados</p>
+  <a href="https://www.facebook.com/gerizim.ambientes" target="_blank">Facebook</a>
+</div>
+
+<!-- ADMIN MODAL -->
+<div id="admin-modal">
+  <div class="admin-box">
+    <div class="admin-header">
+      <h2>Painel Gerizim</h2>
+      <button onclick="closeAdminModal()">✕</button>
+    </div>
+    <div class="admin-body">
+
+      <!-- LOGIN -->
+      <div id="admin-login">
+        <div class="login-form">
+          <input type="text" id="admin-user" placeholder="Usuário" autocomplete="username">
+          <input type="password" id="admin-pass" placeholder="Senha" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+          <p class="login-error" id="login-error">Usuário ou senha incorretos.</p>
+          <button class="btn-admin" onclick="doLogin()">Entrar</button>
+        </div>
+        <p style="font-size:.7rem;color:var(--stone);margin-top:1rem;text-align:center;">Acesso restrito ao proprietário</p>
+      </div>
+
+      <!-- PAINEL -->
+      <div id="admin-panel" class="admin-panel">
+        <div class="admin-tabs">
+          <button class="admin-tab active" onclick="switchTab('projetos')">Projetos</button>
+          <button class="admin-tab" onclick="switchTab('depos')">Depoimentos</button>
+          <button class="admin-tab" onclick="switchTab('config')">Config</button>
+        </div>
+
+        <!-- PROJETOS -->
+        <div id="tab-projetos" class="admin-section active">
+          <div class="panel-section">
+            <h3>Adicionar novo projeto</h3>
+            <input class="admin-input" id="p-nome" placeholder="Nome do projeto">
+            <div class="admin-row">
+              <input class="admin-input" id="p-cat" placeholder="Categoria (cozinha, sala...)">
+              <select class="admin-select" id="p-dest">
+                <option value="">Destaque?</option>
+                <option value="Destaque">Destaque</option>
+                <option value="Novo">Novo</option>
+              </select>
+            </div>
+            <input class="admin-input" id="p-img" placeholder="URL da imagem (ex: https://...)">
+            <textarea class="admin-textarea" id="p-desc" placeholder="Descrição breve do projeto"></textarea>
+            <div class="upload-area" onclick="document.getElementById('p-upload').click()">
+              <p>📁 Clique para upload local de imagem</p>
+              <input type="file" id="p-upload" accept="image/*" onchange="handleUpload(event)">
+            </div>
+            <div class="preview-grid" id="upload-preview"></div>
+            <button class="btn-sm" onclick="addProject()">+ Adicionar ao catálogo</button>
+            <p class="admin-msg" id="proj-msg"></p>
+          </div>
+          <div class="panel-section">
+            <h3>Projetos cadastrados (<span id="proj-count">0</span>)</h3>
+            <div class="project-list" id="project-list"></div>
+          </div>
+        </div>
+
+        <!-- DEPOIMENTOS -->
+        <div id="tab-depos" class="admin-section">
+          <div class="panel-section">
+            <h3>Adicionar depoimento</h3>
+            <input class="admin-input" id="d-autor" placeholder="Nome do cliente · Cidade">
+            <input class="admin-input" id="d-stars" placeholder="Estrelas (ex: ★★★★★)">
+            <textarea class="admin-textarea" id="d-texto" placeholder="Texto do depoimento"></textarea>
+            <button class="btn-sm" onclick="addDepo()">+ Adicionar</button>
+            <p class="admin-msg" id="depo-msg"></p>
+          </div>
+          <div class="panel-section">
+            <h3>Depoimentos cadastrados</h3>
+            <div class="project-list" id="depo-list"></div>
+          </div>
+        </div>
+
+        <!-- CONFIG -->
+        <div id="tab-config" class="admin-section">
+          <div class="panel-section">
+            <h3>Alterar credenciais</h3>
+            <input class="admin-input" id="new-user" placeholder="Novo usuário">
+            <input class="admin-input" type="password" id="new-pass" placeholder="Nova senha">
+            <button class="btn-sm" onclick="saveConfig()">Salvar credenciais</button>
+            <p class="admin-msg" id="config-msg"></p>
+          </div>
+          <div class="panel-section">
+            <h3>Exportar dados</h3>
+            <button class="btn-sm" onclick="exportData()">⬇ Exportar JSON</button>
+          </div>
+          <div class="panel-section">
+            <h3>Importar dados</h3>
+            <div class="upload-area" onclick="document.getElementById('import-file').click()">
+              <p>📂 Clique para importar JSON</p>
+              <input type="file" id="import-file" accept=".json" onchange="importData(event)" style="display:none">
+            </div>
+          </div>
+          <div class="panel-section" style="border-bottom:none;">
+            <button class="btn-sm danger" onclick="logout()">Sair do painel</button>
+          </div>
+        </div>
+
+      </div><!-- /admin-panel -->
+    </div>
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────
+// DATA
+// ─────────────────────────────────────────────
+const STORAGE_KEY = 'gerizim_data';
+
+function getDefaultData() {
+  return {
+    credentials: { user: 'gerizim', pass: 'gerizim2024' },
+    projects: [
+      { id:1, name:'Cozinha Escandinava', cat:'cozinha', desc:'Linha clean com tons neutros e madeira natural. Projeto exclusivo em Joinville.', img:'https://i.postimg.cc/Ghrv8SjK/FB-IMG-1780535670671-jpg.jpg', badge:'Destaque' },
+      { id:2, name:'Suite Elegante', cat:'dormitorio', desc:'Dormitório planejado com closet integrado e cabeceira em madeira maciça.', img:'https://i.postimg.cc/5N18Ykmq/FB-IMG-1780535734772-jpg.jpg', badge:'' },
+      { id:3, name:'Sala Rústica', cat:'sala', desc:'Sala de estar com painéis de madeira e estante planejada sob medida.', img:'https://i.postimg.cc/hPgVz300/FB-IMG-1780535745235-jpg.jpg', badge:'Novo' },
+      { id:4, name:'Home Office Premium', cat:'homeoffice', desc:'Escritório planejado com biblioteca integrada e mesa em L para máxima produtividade.', img:'https://i.postimg.cc/wTHDybkV/FB-IMG-1780535762380-jpg.jpg', badge:'' },
+      { id:5, name:'Cozinha Americana', cat:'cozinha', desc:'Cozinha americana integrada à sala, com ilha central e bancada em granito.', img:'https://i.postimg.cc/m2R7z6S8/IMG-20260603-221909-jpg.jpg', badge:'Destaque' },
+    ],
+    testimonials: [
+      { id:1, author:'Ana Paula M. · Joinville', stars:'★★★★★', text:'"A Gerizim transformou completamente nossa cozinha. Qualidade impecável, prazo cumprido e atenção aos detalhes que nos encantou."' },
+      { id:2, author:'Carlos Eduardo S. · Joinville', stars:'★★★★★', text:'"Profissionalismo desde o primeiro contato. O projeto 3D nos ajudou muito a visualizar o resultado. Recomendo sem hesitar!"' },
+      { id:3, author:'Fernanda T. · SC', stars:'★★★★★', text:'"Nosso closet ficou exatamente como sonhamos. Equipe atenciosa e resultado muito acima das expectativas. Já contratamos novamente!"' },
+    ]
+  };
+}
+
+function loadData() {
+  try {
+    const s = localStorage.getItem(STORAGE_KEY);
+    return s ? JSON.parse(s) : getDefaultData();
+  } catch { return getDefaultData(); }
+}
+
+function saveData(d) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(d));
+}
+
+let appData = loadData();
+
+// ─────────────────────────────────────────────
+// NAV
+// ─────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+function toggleMenu() {
+  document.getElementById('nav-links').classList.toggle('open');
+}
+document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => {
+  document.getElementById('nav-links').classList.remove('open');
+}));
+
+// ─────────────────────────────────────────────
+// CATÁLOGO
+// ─────────────────────────────────────────────
+let currentFilter = 'todos';
+let lbIdx = 0;
+let lbItems = [];
+
+function renderCatalogo(filter = 'todos') {
+  currentFilter = filter;
+  const grid = document.getElementById('catalogo-grid');
+  const items = filter === 'todos'
+    ? appData.projects
+    : appData.projects.filter(p => p.cat === filter);
+  lbItems = items;
+  grid.innerHTML = '';
+  if (items.length === 0) {
+    grid.innerHTML = '<p style="color:var(--stone);font-size:.85rem;grid-column:1/-1;padding:2rem 0;">Nenhum projeto nesta categoria ainda.</p>';
+    return;
+  }
+  items.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'projeto-card';
+    card.innerHTML = `
+      ${p.badge ? `<span class="projeto-badge">${p.badge}</span>` : ''}
+      <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=\\"http://www.w3.org/2000/svg\\" width=\\"400\\" height=\\"320\\"><rect width=\\"400\\" height=\\"320\\" fill=\\"#e8e0d5\\"/><text x=\\"200\\" y=\\"165\\" text-anchor=\\"middle\\" font-family=\\"serif\\" font-size=\\"18\\" fill=\\"#9e9488\\">Imagem indisponível</text></svg>'">
+      <div class="projeto-overlay">
+        <div class="projeto-info">
+          <span class="projeto-cat">${p.cat}</span>
+          <span class="projeto-name">${p.name}</span>
+        </div>
+      </div>
+    `;
+    card.addEventListener('click', () => openLightbox(i));
+    grid.appendChild(card);
+  });
+}
+
+function openLightbox(idx) {
+  lbIdx = idx;
+  updateLightbox();
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function updateLightbox() {
+  const p = lbItems[lbIdx];
+  document.getElementById('lb-img').src = p.img;
+  document.getElementById('lb-title').textContent = p.name;
+  document.getElementById('lb-desc').textContent = p.desc || '';
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function lbNav(dir) {
+  lbIdx = (lbIdx + dir + lbItems.length) % lbItems.length;
+  updateLightbox();
+}
+
+document.getElementById('lightbox').addEventListener('click', function(e) {
+  if (e.target === this) closeLightbox();
+});
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowRight') lbNav(1);
+  if (e.key === 'ArrowLeft') lbNav(-1);
+});
+
+// Filter tabs
+document.getElementById('filter-tabs').addEventListener('click', e => {
+  const btn = e.target.closest('.filter-tab');
+  if (!btn) return;
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderCatalogo(btn.dataset.filter);
+});
+
+renderCatalogo();
+
+// ─────────────────────────────────────────────
+// CONTATO FORM
+// ─────────────────────────────────────────────
+function sendContact() {
+  const nome = document.getElementById('f-nome').value.trim();
+  const tel = document.getElementById('f-tel').value.trim();
+  if (!nome || !tel) { alert('Por favor, preencha nome e telefone.'); return; }
+  const msg = `Olá! Meu nome é ${nome}. ${document.getElementById('f-msg').value || ''}`;
+  const wa = `https://wa.me/5547989088449?text=${encodeURIComponent(msg)}`;
+  window.open(wa, '_blank');
+  document.getElementById('form-success').style.display = 'block';
+  setTimeout(() => document.getElementById('form-success').style.display = 'none', 5000);
+}
+
+// ─────────────────────────────────────────────
+// ADMIN
+// ─────────────────────────────────────────────
+function openAdminModal() {
+  document.getElementById('admin-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  const loggedIn = sessionStorage.getItem('gerizim_auth') === 'yes';
+  document.getElementById('admin-login').style.display = loggedIn ? 'none' : 'block';
+  document.getElementById('admin-panel').style.display = loggedIn ? 'block' : 'none';
+  if (loggedIn) refreshAdminPanels();
+}
+
+function closeAdminModal() {
+  document.getElementById('admin-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('admin-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeAdminModal();
+});
+
+function doLogin() {
+  const u = document.getElementById('admin-user').value.trim();
+  const p = document.getElementById('admin-pass').value;
+  const err = document.getElementById('login-error');
+  if (u === appData.credentials.user && p === appData.credentials.pass) {
+    sessionStorage.setItem('gerizim_auth', 'yes');
+    document.getElementById('admin-login').style.display = 'none';
+    document.getElementById('admin-panel').style.display = 'block';
+    err.style.display = 'none';
+    refreshAdminPanels();
+  } else {
+    err.style.display = 'block';
+    document.getElementById('admin-pass').value = '';
+  }
+}
+
+function logout() {
+  sessionStorage.removeItem('gerizim_auth');
+  document.getElementById('admin-login').style.display = 'block';
+  document.getElementById('admin-panel').style.display = 'none';
+  document.getElementById('admin-user').value = '';
+  document.getElementById('admin-pass').value = '';
+  closeAdminModal();
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.admin-tab').forEach((t, i) => {
+    const tabs = ['projetos','depos','config'];
+    t.classList.toggle('active', tabs[i] === name);
+  });
+  document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+}
+
+// ── Upload imagem local
+let uploadedImgUrl = '';
+function handleUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    uploadedImgUrl = e.target.result;
+    const preview = document.getElementById('upload-preview');
+    preview.innerHTML = `<img src="${uploadedImgUrl}" class="preview-thumb">`;
+  };
+  reader.readAsDataURL(file);
+}
+
+// ── Adicionar projeto
+function addProject() {
+  const name = document.getElementById('p-nome').value.trim();
+  const cat = document.getElementById('p-cat').value.trim().toLowerCase();
+  const desc = document.getElementById('p-desc').value.trim();
+  const imgUrl = document.getElementById('p-img').value.trim() || uploadedImgUrl;
+  const badge = document.getElementById('p-dest').value;
+  if (!name || !imgUrl) { showMsg('proj-msg', 'Preencha nome e imagem.', 'red'); return; }
+  const id = Date.now();
+  appData.projects.push({ id, name, cat: cat || 'outros', desc, img: imgUrl, badge });
+  saveData(appData);
+  renderCatalogo(currentFilter);
+  refreshProjList();
+  document.getElementById('p-nome').value = '';
+  document.getElementById('p-cat').value = '';
+  document.getElementById('p-desc').value = '';
+  document.getElementById('p-img').value = '';
+  document.getElementById('p-dest').value = '';
+  document.getElementById('upload-preview').innerHTML = '';
+  uploadedImgUrl = '';
+  showMsg('proj-msg', '✓ Projeto adicionado!', 'var(--sage)');
+}
+
+function addDepo() {
+  const autor = document.getElementById('d-autor').value.trim();
+  const stars = document.getElementById('d-stars').value.trim() || '★★★★★';
+  const text = document.getElementById('d-texto').value.trim();
+  if (!autor || !text) { showMsg('depo-msg', 'Preencha autor e texto.', 'red'); return; }
+  appData.testimonials.push({ id: Date.now(), author: autor, stars, text: `"${text}"` });
+  saveData(appData);
+  refreshDepoGrid();
+  refreshDepoList();
+  document.getElementById('d-autor').value = '';
+  document.getElementById('d-texto').value = '';
+  showMsg('depo-msg', '✓ Depoimento adicionado!', 'var(--sage)');
+}
+
+function deleteProject(id) {
+  appData.projects = appData.projects.filter(p => p.id !== id);
+  saveData(appData);
+  renderCatalogo(currentFilter);
+  refreshProjList();
+}
+
+function deleteDepo(id) {
+  appData.testimonials = appData.testimonials.filter(d => d.id !== id);
+  saveData(appData);
+  refreshDepoGrid();
+  refreshDepoList();
+}
+
+function refreshProjList() {
+  const list = document.getElementById('project-list');
+  const count = document.getElementById('proj-count');
+  count.textContent = appData.projects.length;
+  list.innerHTML = appData.projects.map(p => `
+    <div class="project-item">
+      <img src="${p.img}" style="width:36px;height:36px;object-fit:cover;border-radius:2px;flex-shrink:0;" onerror="this.style.display='none'">
+      <span>${p.name} <em style="font-size:.7rem;color:var(--stone)">[${p.cat}]</em></span>
+      <button class="btn-sm danger" onclick="deleteProject(${p.id})">✕</button>
+    </div>
+  `).join('');
+}
+
+function refreshDepoList() {
+  const list = document.getElementById('depo-list');
+  list.innerHTML = appData.testimonials.map(d => `
+    <div class="project-item">
+      <span>${d.author}</span>
+      <button class="btn-sm danger" onclick="deleteDepo(${d.id})">✕</button>
+    </div>
+  `).join('');
+}
+
+function refreshDepoGrid() {
+  const grid = document.getElementById('depo-grid');
+  grid.innerHTML = appData.testimonials.map(d => `
+    <div class="depo-card">
+      <div class="depo-stars">${d.stars}</div>
+      <p class="depo-text">${d.text}</p>
+      <span class="depo-author">— ${d.author}</span>
+    </div>
+  `).join('');
+}
+
+function refreshAdminPanels() {
+  refreshProjList();
+  refreshDepoList();
+  refreshDepoGrid();
+  renderCatalogo(currentFilter);
+}
+
+function saveConfig() {
+  const u = document.getElementById('new-user').value.trim();
+  const p = document.getElementById('new-pass').value.trim();
+  if (!u || !p) { showMsg('config-msg', 'Preencha usuário e senha.', 'red'); return; }
+  appData.credentials = { user: u, pass: p };
+  saveData(appData);
+  document.getElementById('new-user').value = '';
+  document.getElementById('new-pass').value = '';
+  showMsg('config-msg', '✓ Credenciais salvas!', 'var(--sage)');
+}
+
+function exportData() {
+  const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'gerizim_data.json';
+  a.click();
+}
+
+function importData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const d = JSON.parse(e.target.result);
+      appData = d;
+      saveData(appData);
+      refreshAdminPanels();
+      alert('✓ Dados importados com sucesso!');
+    } catch { alert('Arquivo JSON inválido.'); }
+  };
+  reader.readAsText(file);
+}
+
+function showMsg(id, msg, color) {
+  const el = document.getElementById(id);
+  el.textContent = msg;
+  el.style.color = color;
+  el.style.display = 'block';
+  setTimeout(() => { el.style.display = 'none'; }, 3000);
+}
+
+// Initial depo render from storage
+refreshDepoGrid();
+
+// ─────────────────────────────────────────────
+// SMOOTH ENTRANCE ANIMATIONS
+// ─────────────────────────────────────────────
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.servico-card, .projeto-card, .step, .depo-card, .stat').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(22px)';
+  el.style.transition = 'opacity .6s ease, transform .6s ease';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
